@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# clockin（クロックイン）
 
-## Getting Started
+小さなお店向けの、出退勤の打刻・シフト・給与計算を行う Web サービスです。企画から設計・実装まで一人で行いました。
 
-First, run the development server:
+- サイト: https://clockin-iota.vercel.app
+- 使い方: [docs/05_manual/user-manual.md](docs/05_manual/user-manual.md)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 主な機能
+
+| 機能 | 内容 |
+| --- | --- |
+| 打刻 | お店の共有タブレット（スタッフを選んで暗証番号）か、自分のスマホ（位置情報で確認）で出退勤を記録 |
+| スタッフ管理 | 招待リンクでスタッフを登録。オーナー・マネージャー・スタッフの 3 つの権限 |
+| シフト | 週ごとのカレンダーでシフトを作成・共有・コピー。スタッフのシフト希望を受け付けて反映 |
+| 給与計算 | 時給 × 実労働時間、深夜割増、交通費、雇用保険、独自の給与項目。月ごとの明細を CSV で出力 |
+| 料金プラン | 打刻だけなら無料、シフト・給与計算は有料（Stripe で決済） |
+| 通知 | シフト希望の承認・却下・確定を、スタッフのスマホにプッシュ通知（Web Push） |
+
+## 技術
+
+| 区分 | 使ったもの |
+| --- | --- |
+| フレームワーク | Next.js（App Router）/ React / TypeScript |
+| スタイル | Tailwind CSS |
+| DB・認証 | Supabase（PostgreSQL・Auth） |
+| 決済 | Stripe |
+| デプロイ | Vercel |
+
+## 設計で意識したこと
+
+- 管理用の権限でデータを操作する処理は、必ず共通の関数で「本人か・そのお店の所属か」を確かめてから実行する
+- 打刻ボタンの近くには広告を置かないなど、誤操作が起きない画面にする
+- 要件定義・基本設計・詳細設計・DB 設計・レビュー記録を `docs/` に残してから実装した
+
+## ドキュメント
+
+```
+docs/
+├── 01_design/        要件定義・基本設計・詳細設計・法令の確認
+├── 02_architecture/  DB 設計・サーバー処理
+├── 03_development/   セットアップ・実装記録・ロードマップ
+├── 04_review/        コードレビューの記録
+└── 05_manual/        利用者向けの使い方
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 動かす
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev   # http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+環境変数とデータベースの準備は [docs/03_development/setup.md](docs/03_development/setup.md) を参照してください。
